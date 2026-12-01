@@ -11,7 +11,7 @@ int main(void) {
     double *norm_e = (double*)malloc(2500 * sizeof(double));
     int m = 0;
     char line[512];
-    fgets(line, sizeof(line), fr);
+    if (!fgets(line, sizeof(line), fr)) { fclose(fr); return 1; }
     while (fgets(line, sizeof(line), fr)) {
         double tv, xv, piv, rv, estv, ev, nev;
         if (sscanf(line, "%lf,%lf,%lf,%lf,%lf,%lf,%lf", &tv, &xv, &piv, &rv, &estv, &ev, &nev) == 7) {
@@ -25,7 +25,9 @@ int main(void) {
     // 2. Load first 32 zeros
     FILE *fz = fopen("data/zeros_10000.txt", "r");
     double zeros[32];
-    for (int i = 0; i < 32; i++) fscanf(fz, "%lf", &zeros[i]);
+    for (int i = 0; i < 32; i++) {
+        if (fscanf(fz, "%lf", &zeros[i]) != 1) { fclose(fz); return 1; }
+    }
     fclose(fz);
 
     // 3. Build basis32_res10k.csv (64 cols + target = 65 cols, with header) for SINDy

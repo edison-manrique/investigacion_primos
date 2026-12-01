@@ -92,7 +92,7 @@ int main(void) {
     double *r_arr = (double*)malloc(3000 * sizeof(double));
     int m = 0;
     char line[512];
-    fgets(line, sizeof(line), fp); // skip header
+    if (!fgets(line, sizeof(line), fp)) { fclose(fp); return 1; } // skip header
     while (fgets(line, sizeof(line), fp)) {
         double tv, xv, piv, liv, rv;
         if (sscanf(line, "%lf,%lf,%lf,%lf,%lf", &tv, &xv, &piv, &liv, &rv) == 5) {
