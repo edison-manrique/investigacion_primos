@@ -1,0 +1,61 @@
+name: CI - Prime Explicit Formula & Zeta Zeros
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C sources (strict warnings)
+        run: |
+          mkdir -p build
+          gcc -O3 -Wall -Wextra -Werror src/c/zeros_rs.c -lm -o build/zeros_rs
+          gcc -O3 -Wall -Wextra -Werror src/c/eval_explicit.c -lm -o build/eval_explicit
+          gcc -O3 -Wall -Wextra -Werror src/c/build_ml_inputs.c -lm -o build/build_ml_inputs
+          gcc -O3 -Wall -Wextra -Werror tests/test_regression.c -lm -o build/test_regression
+
+      - name: Run mathematical regression tests
+        run: |
+          ./build/test_regression
+
+      - name: Run full evaluation pipeline
+        run: |
+          ./build/eval_explicit
+          ./build/build_ml_inputs
+          test -s data/residuals_10142.csv
+          test -s data/truncation_law.csv
+
+      - name: Verify relative links in Markdown docs
+        run: |
+          python3 - << 'EOF'
+          import os, re, sys
+          errors = []
+          for root_dir, _, files in os.walk('.'):
+              if '.git' in root_dir:
+                  continue
+              for f in files:
+                  if not f.endswith('.md'):
+                      continue
+                  path = os.path.join(root_dir, f)
+                  with open(path, encoding='utf-8') as fh:
+                      text = fh.read()
+                  for m in re.finditer(r'\[[^\]]+\]\(([^)]+)\)', text):
+                      target = m.group(1).split('#')[0]
+                      if target.startswith(('http://', 'https://', 'mailto:')):
+                          continue
+                      resolved = os.path.normpath(os.path.join(root_dir, target))
+                      if not os.path.exists(resolved):
+                          errors.append(f"{path}: broken link -> {target}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print("All Markdown relative links verified OK.")
+          EOF
