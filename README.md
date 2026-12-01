@@ -1,4 +1,4 @@
-# Fórmula Explícita de los Números Primos y Análisis Espectral de sus Errores
+﻿# Fórmula Explícita de los Números Primos y Análisis Espectral de sus Errores
 
 Investigación computacional y analítica sobre la función contadora de primos $\pi(x)$, desde la regresión simbólica hasta la fórmula explícita de Riemann con **10 142 ceros no triviales de $\zeta(s)$** y validación exacta hasta **$x = 10^{10}$**.
 
@@ -13,7 +13,7 @@ Investigación computacional y analítica sobre la función contadora de primos 
 | Modelo | Ceros ($\gamma_j$) | RMSE | Error máx | MAE |
 |---|---:|---:|---:|---:|
 | $x / \ln x$ (asintótico básico) | 0 | 82 794.45 | 332 773.98 | 41 299.77 |
-| $\operatorname{Li}(x)$ | 0 | 241.55 | 865.74 | 169.63 |
+| $\mathrm{Li}(x)$ | 0 | 241.55 | 865.74 | 169.63 |
 | $R(x)$ (función de Riemann) | 0 | 40.26 | 238.32 | 22.97 |
 | $R(x)$ + fórmula explícita (Fase 2) | 32 | 19.48 | 158.67 | 11.04 |
 | $R(x)$ + fórmula explícita (Fase 2) | 649 | 7.82 | 52.59 | 4.48 |
@@ -24,7 +24,7 @@ Investigación computacional y analítica sobre la función contadora de primos 
 
 El conteo exacto $\pi(x)$ para $10^8$, $10^9$ y $10^{10}$ se verificó mediante la criba segmentada paralela Wheel-30 (`prime_count` de `emcp`).
 
-| $x$ | $\pi(x)$ exacto | Error $\operatorname{Li}(x)$ | Error $R(x)$ | Error $R + 10\,142$ ceros | Error relativo |
+| $x$ | $\pi(x)$ exacto | Error $\mathrm{Li}(x)$ | Error $R(x)$ | Error $R + 10\,142$ ceros | Error relativo |
 |---:|---:|---:|---:|---:|---:|
 | $10^3$ | 168 | −8.56 | −0.30 | **−0.09** | $5.08 \times 10^{-4}$ |
 | $10^6$ | 78 498 | −128.50 | −29.36 | **+0.96** | $1.22 \times 10^{-5}$ |
@@ -100,3 +100,4 @@ gcc -O3 src/c/build_ml_inputs.c -lm -o build_ml_inputs && ./build_ml_inputs
 ```
 
 Los scripts históricos de Python de las Fases 1 y 2 están disponibles en [src/python/](src/python/).
+

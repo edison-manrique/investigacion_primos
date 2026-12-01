@@ -1,4 +1,4 @@
-# Guía técnica, convenciones y hoja de ruta
+﻿# Guía técnica, convenciones y hoja de ruta
 
 Documento de referencia con las definiciones matemáticas, convenciones de signos, trampas conocidas y estado de la hoja de ruta.
 
@@ -8,10 +8,10 @@ Documento de referencia con las definiciones matemáticas, convenciones de signo
 
 - **$\pi(x)$:** Número de primos $p \le x$.
 - **$\mu(n)$ — Función de Möbius:** $0$ si $p^2 \mid n$; $(-1)^{\omega(n)}$ si $n$ es producto de $\omega(n)$ primos distintos.
-- **$\operatorname{li}(x)$ y $\operatorname{Li}(x)$:**
-  $$\operatorname{li}(x) = \gamma_E + \ln\ln x + \sum_{k \ge 1} \frac{(\ln x)^k}{k \cdot k!}, \qquad \operatorname{Li}(x) = \operatorname{li}(x) - \operatorname{li}(2).$$
+- **$\mathrm{li}(x)$ y $\mathrm{Li}(x)$:**
+  $$\mathrm{li}(x) = \gamma_E + \ln\ln x + \sum_{k \ge 1} \frac{(\ln x)^k}{k \cdot k!}, \qquad \mathrm{Li}(x) = \mathrm{li}(x) - \mathrm{li}(2).$$
 - **$R(x)$ — Función de Riemann:**
-  $$R(x) = \sum_{n \ge 1} \frac{\mu(n)}{n} \operatorname{li}(x^{1/n}).$$
+  $$R(x) = \sum_{n \ge 1} \frac{\mu(n)}{n} \mathrm{li}(x^{1/n}).$$
 - **Fórmula explícita (a primer orden):**
   $$\pi(x) \approx R(x) - \frac{\sqrt{x}}{\ln x} \sum_{j=1}^{N} \frac{\cos(\gamma_j \ln x) + 2\gamma_j \sin(\gamma_j \ln x)}{\gamma_j^2 + \tfrac{1}{4}}.$$
 - **Error normalizado:**
@@ -56,3 +56,4 @@ Documento de referencia con las definiciones matemáticas, convenciones de signo
 - [ ] **P2.1:** Estudiar la distribución estadística del residuo normalizado ($\sigma = 0.0206$) frente a un modelo de fases aleatorias.
 - [ ] **P2.2:** Invertir la fórmula explícita para estimar el $n$-ésimo primo $p_n$.
 - [ ] **P3.2:** Generar gráficas interactivas de convergencia y espectro.
+

@@ -1,4 +1,4 @@
-# Fase 3: Implementación en C + `emcp`, 10 142 ceros y validación hasta $10^{10}$
+﻿# Fase 3: Implementación en C + `emcp`, 10 142 ceros y validación hasta $10^{10}$
 
 > Extensión de la investigación migrando el cómputo de Python a **C** (ejecutado en disco RAM mediante `emcp` `run_code`) y utilizando las herramientas **Math** (`prime_count`) y **ML** (`sindy`, `dmd`, `koopman`) de `emcp`.
 
@@ -14,7 +14,7 @@
 
 2. **Evaluación en C + términos de 2.º orden ([eval_explicit.c](../src/c/eval_explicit.c)):**
    - Evaluación de $R(x)$ + fórmula explícita hasta 10 142 ceros en los 2 000 puntos de [riemann_points.csv](../data/riemann_points.csv) y en potencias de 10 hasta $10^{10}$.
-   - Se incluyó el término asintótico de 2.º orden de $\operatorname{li}(x^\rho)$ y el término de Möbius $n=2$ ($\sim x^{1/4}$).
+   - Se incluyó el término asintótico de 2.º orden de $\mathrm{li}(x^\rho)$ y el término de Möbius $n=2$ ($\sim x^{1/4}$).
 
 3. **Conteo exacto hasta $10^{10}$ con `emcp` `prime_count`:**
    - Criba segmentada paralela Cantor–Primorial Wheel-30 ejecutada vía MCP:
@@ -47,7 +47,7 @@
 
 ## 3. Validación en potencias de 10 ($10^3$–$10^{10}$) y fuera de muestra
 
-| $x$ | $\pi(x)$ | Error $\operatorname{Li}$ | Error $R$ | Error $R+649$ | Error $R+10\,142$ | Error rel. ($10\,142$) |
+| $x$ | $\pi(x)$ | Error $\mathrm{Li}$ | Error $R$ | Error $R+649$ | Error $R+10\,142$ | Error rel. ($10\,142$) |
 |---:|---:|---:|---:|---:|---:|---:|
 | $10^3$ | 168 | −8.564 | −0.298 | −0.238 | −0.085 | $5.08 \times 10^{-4}$ |
 | $10^4$ | 1 229 | −16.092 | +2.121 | −0.012 | +0.470 | $3.82 \times 10^{-4}$ |
@@ -79,3 +79,4 @@ Mediante [build_ml_inputs.c](../src/c/build_ml_inputs.c) se analizaron los resid
   $$\text{RMSE}(T, N) \approx 116.67\sqrt{\frac{\ln T}{T}} - \frac{26.74}{\sqrt{N}} - 0.24.$$
 - **`dmd` sobre la matriz de Hankel del residuo:** frecuencia dominante $= 1.23 \times 10^{-15}$ rad, tasa de crecimiento $= -40.05$ (sin modos oscilatorios coherentes restantes).
 - **`koopman` (`poly2`):** $K_{00} = 0.3268$ (dinámica fuertemente contractiva, sin tendencia determinista).
+

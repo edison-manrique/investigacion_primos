@@ -1,4 +1,4 @@
-# Fases 1 y 2: Regresión simbólica, $R(x)$ y descubrimiento espectral
+﻿# Fases 1 y 2: Regresión simbólica, $R(x)$ y descubrimiento espectral
 
 > Documento consolidado de las Fases 1 y 2 de la investigación. Para la extensión en C con 10 142 ceros hasta $10^{10}$, ver [02_fase3_c_emcp_10000_ceros.md](02_fase3_c_emcp_10000_ceros.md).
 
@@ -12,8 +12,8 @@ La investigación comenzó buscando una fórmula precisa para la función contad
    $$\pi(x) \approx 0.9875\,\frac{x}{\ln x} + 1.3458\,\frac{x}{(\ln x)^2} - 4.0662,$$
    con $R^2 = 0.99999935$ y RMSE $= 5.92$. Sin embargo, al extrapolar fuera del rango finito, los coeficientes sesgados producen un error sistemático creciente.
 2. **Fase 2 — Fórmula explícita de Riemann:** Al sustituir el ajuste empírico por la función de Riemann
-   $$R(x) = \sum_{n \ge 1} \frac{\mu(n)}{n} \operatorname{li}(x^{1/n}),$$
-   el RMSE en $[10^4, 10^8]$ cae de **241.55** ($\operatorname{Li}$) a **40.26**. Al añadir la corrección explícita de los ceros no triviales de $\zeta(s)$:
+   $$R(x) = \sum_{n \ge 1} \frac{\mu(n)}{n} \mathrm{li}(x^{1/n}),$$
+   el RMSE en $[10^4, 10^8]$ cae de **241.55** ($\mathrm{Li}$) a **40.26**. Al añadir la corrección explícita de los ceros no triviales de $\zeta(s)$:
    $$\pi(x) \approx R(x) - \frac{\sqrt{x}}{\ln x} \sum_{j=1}^{N} \frac{\cos(\gamma_j \ln x) + 2\gamma_j \sin(\gamma_j \ln x)}{\gamma_j^2 + \tfrac{1}{4}},$$
    el RMSE desciende a **19.48** con 32 ceros, **17.03** con 64, **13.67** con 138 y **7.82** con 649 ceros, sin ningún parámetro ajustado.
 
@@ -33,7 +33,7 @@ La investigación comenzó buscando una fórmula precisa para la función contad
 
 Se generó una criba exacta hasta $10^8$ (**5 761 455 primos**) y se construyó el dataset canónico [riemann_points.csv](../data/riemann_points.csv) con 2 000 puntos equiespaciados en $t = \ln x \in [\ln 10^4, \ln 10^8]$.
 
-| $x$ | $\pi(x)$ | $\operatorname{Li}(x)$ | Error $\operatorname{Li}$ | $R(x)$ | Error $R$ |
+| $x$ | $\pi(x)$ | $\mathrm{Li}(x)$ | Error $\mathrm{Li}$ | $R(x)$ | Error $R$ |
 |---:|---:|---:|---:|---:|---:|
 | $10^3$ | 168 | 176.564 | −8.564 | 168.439 | −0.439 |
 | $10^4$ | 1 229 | 1 245.092 | −16.092 | 1 226.916 | +2.084 |
@@ -42,7 +42,7 @@ Se generó una criba exacta hasta $10^8$ (**5 761 455 primos**) y se construyó 
 | $10^7$ | 664 579 | 664 917.360 | −338.360 | 664 667.444 | −88.444 |
 | $10^8$ | 5 761 455 | 5 762 208.330 | −753.330 | 5 761 551.906 | −96.906 |
 
-$R(x)$ absorbe la tendencia suave de $\operatorname{Li}(x)$; el residuo restante es puramente oscilatorio.
+$R(x)$ absorbe la tendencia suave de $\mathrm{Li}(x)$; el residuo restante es puramente oscilatorio.
 
 ---
 
@@ -77,7 +77,7 @@ $$e_{\text{norm}}(x) = \bigl(\pi(x) - R(x)\bigr)\frac{\ln x}{\sqrt{x}}.$$
 | Método | RMSE | Error máx | MAE |
 |---|---:|---:|---:|
 | $x/\ln x$ | 82 794.45 | 332 773.98 | 41 299.77 |
-| $\operatorname{Li}(x)$ | 241.55 | 865.74 | 169.63 |
+| $\mathrm{Li}(x)$ | 241.55 | 865.74 | 169.63 |
 | $R(x)$ | 40.26 | 238.32 | 22.97 |
 | $R + 32$ ceros | 19.48 | 158.67 | 11.04 |
 | $R + 64$ ceros | 17.03 | 128.29 | 9.49 |
@@ -86,3 +86,4 @@ $$e_{\text{norm}}(x) = \bigl(\pi(x) - R(x)\bigr)\frac{\ln x}{\sqrt{x}}.$$
 | $R + 649$ ceros | 7.82 | 52.04 | 4.48 |
 
 Los scripts originales de esta fase se conservan en [../src/python/](../src/python/) y los datos en [../data/](../data/).
+
