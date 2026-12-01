@@ -1,0 +1,27 @@
+# Binarios y compilación
+*.exe
+*.out
+*.obj
+*.o
+*.pdb
+*.lib
+*.dll
+build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Matrices intermedias pesadas (regenerables con src/c/build_ml_inputs.c)
+data/basis32_res10k.csv
+data/hankel_res10k.csv
+data/koopman_res10k.csv
+data/basis20*.csv
+data/basis32*.csv
+data/hankel_*.csv
+
+# Sistema
+.DS_Store
+Thumbs.db
