@@ -1,4 +1,4 @@
-﻿# Guía técnica, convenciones y hoja de ruta
+# Guía técnica, convenciones y hoja de ruta
 
 Documento de referencia con las definiciones matemáticas, convenciones de signos, trampas conocidas y estado de la hoja de ruta.
 

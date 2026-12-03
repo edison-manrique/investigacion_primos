@@ -1,4 +1,4 @@
-﻿# Fórmula Explícita de los Números Primos y Análisis Espectral de sus Errores
+# Fórmula Explícita de los Números Primos y Análisis Espectral de sus Errores
 
 Investigación computacional y analítica sobre la función contadora de primos $\pi(x)$, desde la regresión simbólica hasta la fórmula explícita de Riemann con **10 142 ceros no triviales de $\zeta(s)$** y validación exacta hasta **$x = 10^{10}$**.
 
