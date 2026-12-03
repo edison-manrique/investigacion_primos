@@ -108,6 +108,7 @@ Documento de referencia con las definiciones matemáticas, convenciones de signo
 - [x] **P4.0 — Fase 4 (adyacentes):** análisis de $p-1$ y $p+1$ con C, Zig y TypeScript; leyes $2$-ádica y $3$-ádica verificadas hasta $10^7$; score de vacío y LLR; ML con AUC $0.584$; resultado negativo para gaps; certificados Lucas/Pocklington/BLS ([Fase 4](04_fase4_adyacentes_vacio.md)).
 - [x] **P4.1 — Score adaptativo:** barrido de $Q_{\max}$ hasta $2903$, AUC marginal por primo y ley de saturación $\mathrm{AUC}(Q)\approx0.5841-0.5962/Q^2-\cdots$ ([Fase 5](05_fase5_techo_informacion.md)).
 - [x] **P5.0 — Fase 5 (techo de información):** 3 332 365 candidatos hasta $10^7$; AUC saturado en $0.584$; MI $0.010$ bits; KL total $0.064$ bits; $q=5$ aporta el $72\,\%$; criba directa de referencia con AUC $0.9998$.
+- [x] **P6.0 — Fase 6 (serie de gaps hasta $10^9$):** criba bit-packed de $50\,847\,534$ primos en C + Zig; subdispersión $O(1/\ln p)$ con `sindy`; autocorrelación normalizada $-0.0328/k$ ($R^2 = 0.9968$); entropía condicional de Markov $I(g_n; g_{n-1}) = 0.3155$ bits ([Fase 6](06_fase6_gaps_primos.md)).
 
 ### Próximas líneas opcionales
 - [ ] **P2.1:** Estudiar la distribución estadística del residuo normalizado ($\sigma = 0.0206$) frente a un modelo de fases aleatorias.

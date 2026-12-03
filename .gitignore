@@ -35,6 +35,9 @@ data/wall_ceiling_band_a.csv
 data/wall_ceiling_band_b.csv
 data/wall_ceiling_band_c.csv
 
+# Matrices pesadas de la Fase 6 (regenerables con src/c/prime_gaps.c)
+data/gap_hankel_norm.csv
+
 # Sistema
 .DS_Store
 Thumbs.db

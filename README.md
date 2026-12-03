@@ -60,6 +60,17 @@ La Fase 5 cuantifica cuánto puede saber realmente la firma de los adyacentes. U
 
 En una frase: **los muros contienen una sombra de la criba; esa sombra basta para certificar, pero no para predecir.**
 
+### Fase 6 — Serie de distancias $g_n = p_{n+1} - p_n$ hasta $10^9$
+
+Análisis exacto de los **50 847 534 primos** hasta $10^9$ en C empaquetado a nivel de bits, verificación en Zig y modelado con `emcp` (`sindy`, `dmd`, `prime_count`, `prime_check`) (ver [Fase 6](docs/06_fase6_gaps_primos.md)):
+
+- **Récords y Hardy–Littlewood:** $g_{\max}(10^9)=282$ ($436\,273\,009 \to 436\,273\,291$, mérito $14.1753$); las frecuencias de parejas $(p, p+g)$ igualan $R_{\mathrm{HL}}(g)$ con error $<0.0014$; el *jumping champion* $g=6$ ($11.98\,\%$) cede terreno lentamente mientras $g=30$ sigue subiendo hasta $4.28\,\%$.
+- **Subdispersión finita:** sobre $50.77\times10^6$ saltos en $[10^6, 10^9]$, $t_n = g_n/\ln p_n$ tiene media $1.0000$ y varianza **$0.7469$** ($< 1$). `emcp` `sindy` descubre la convergencia logarítmica $\mathrm{Var}(t_n)\approx 0.9390 - 3.7862/\ln p$ ($R^2 = 0.9128$; $0.9552$ con $1/(\ln p)^2$).
+- **Autocorrelación normalizada $\sim -1/k$:** al usar $t_n$ en lugar de $g_n$ bruto (que arrastra una deriva positiva desde $k\ge 9$), la autocorrelación permanece negativa en los 20 lags y `emcp` `sindy` ajusta $\mathrm{Corr}(t_n, t_{n+k})\approx -0.0328/k - 1.22\times10^{-4}$ con **$R^2 = 0.9968$**.
+- **Memoria de Markov:** $H(g_n)=4.5706$ bits, $H(g_n\mid g_{n-1})=4.2551$ bits $\implies I(g_n; g_{n-1})=0.3155$ bits; `dmd` confirma ausencia de modos oscilatorios a nivel de salto individual.
+
+![Subdispersión finita y autocorrelación normalizada en Fase 6](docs/figures/fase6_var_and_autocorr.svg)
+
 ---
 
 ## Cómo evolucionó la investigación
@@ -74,6 +85,8 @@ En una frase: **los muros contienen una sombra de la criba; esa sombra basta par
    Se cambió el foco del primo a sus dos muros. En **C** se analizaron 664 577 primos hasta $10^7$; en **Zig** se verificaron de forma independiente las leyes $2$-ádica y $3$-ádica; en **TypeScript** se entrenó un clasificador solo con features de $n-1$ y $n+1$ (AUC $0.584$). `emcp` `sindy`, `svd`, `dmd` y `koopman` confirmaron que la señal está en la criba de primos pequeños, no en la suavidad ni en la dinámica de los gaps.
 5. **Fase 5 — El techo de información de los muros:**
    Se extendió la criba de los adyacentes hasta $Q_{\max}=2903$ sobre 3 332 365 candidatos. El AUC se satura en $0.584$ y la información mutua en $0.010$ bits; $q=5$ aporta el $72\,\%$ de la ganancia y $q\le47$ el $99.6\,\%$. Una criba directa sobre $n$ alcanza AUC $0.9998$, lo que demuestra que los muros son una proyección con pérdida. `emcp` `sindy` descubrió la ley de saturación y `prime_count` confirmó $\pi(10^7)=664\,579$.
+6. **Fase 6 — Serie de distancias entre primos hasta $10^9$:**
+   Criba bit-packed en C hasta $10^9$ ($50\,847\,534$ primos, verificados con `prime_count`), verificación independiente en Zig (Gilbreath, mod 6 y Hardy–Littlewood) y modelado con `emcp` `sindy` y `dmd` de la subdispersión $O(1/\ln p)$, la ley de autocorrelación $-0.0328/k$ ($R^2 = 0.9968$) y la entropía condicional de Markov ($0.3155$ bits).
 
 ---
 
@@ -88,17 +101,21 @@ investigacion_primos/
 │   ├── 03_guia_tecnica_y_roadmap.md       # Definiciones matemáticas, convenciones, trampas y roadmap
 │   ├── 04_fase4_adyacentes_vacio.md       # Fase 4: leyes de p±1, score de vacío, ML y certificados
 │   ├── 05_fase5_techo_informacion.md      # Fase 5: saturación del AUC, KL/MI y criba directa
+│   ├── 06_fase6_gaps_primos.md            # Fase 6: serie g_n = p_{n+1} - p_n hasta 10^9
 │   └── figures/
-│       └── fase5_auc_vs_qmax.svg          # Figura: muros vs criba directa
+│       ├── fase5_auc_vs_qmax.svg          # Figura: muros vs criba directa
+│       └── fase6_var_and_autocorr.svg     # Figura: subdispersión y autocorrelación -0.0328/k
 ├── src/
 │   ├── c/
 │   │   ├── zeros_rs.c                     # Generador de 10 142 ceros (Euler–Maclaurin + Riemann–Siegel)
 │   │   ├── eval_explicit.c                # Evaluación de convergencia, 2.º orden y potencias hasta 10^10
 │   │   ├── build_ml_inputs.c              # Generador de matrices CSV para SINDy, DMD y Koopman
 │   │   ├── neighbors.c                    # Fase 4: firmas, score de vacío, banda ML y gaps de p±1
-│   │   └── wall_ceiling.c                 # Fase 5: AUC vs Qmax, KL por primo y criba directa
+│   │   ├── wall_ceiling.c                 # Fase 5: AUC vs Qmax, KL por primo y criba directa
+│   │   └── prime_gaps.c                   # Fase 6: criba bit-packed hasta 10^9, HL, Markov y SINDy
 │   ├── zig/
-│   │   └── verify_neighbors.zig           # Verificación independiente de las leyes de p±1
+│   │   ├── verify_neighbors.zig           # Verificación independiente de las leyes de p±1
+│   │   └── verify_gaps.zig                # Verificación independiente de Gilbreath, mod 6 y HL
 │   ├── ts/
 │   │   ├── neighbor_ml.ts                 # Logística, AUC y calibración sobre features de n±1
 │   │   └── wall_ceiling.ts                # Fase 5: transferencia, CV, MI y calibración
@@ -106,7 +123,8 @@ investigacion_primos/
 ├── tests/
 │   ├── test_regression.c                  # Regresión de ceros, RMSE y pi(10^10)
 │   ├── test_neighbors.c                   # Regresión de invariantes de p±1 y del CSV de ejemplos
-│   └── test_ceiling.c                     # Regresión de la saturación y de la KL de la Fase 5
+│   ├── test_ceiling.c                     # Regresión de la saturación y de la KL de la Fase 5
+│   └── test_gaps.c                        # Regresión de la Fase 6 (decadas, HL, mod 6, ACF, Markov)
 └── data/
     ├── riemann_points.csv                 # Dataset canónico: 2 000 puntos en [10^4, 10^8]
     ├── riemann_powers.csv                 # Tabla en potencias 10^3 - 10^8
@@ -145,6 +163,7 @@ Los archivos pesados de la Fase 4 (`neighbor_band.csv`, `neighbor_sindy.csv`, `n
 - [Guía técnica, convenciones, trampas conocidas y hoja de ruta](docs/03_guia_tecnica_y_roadmap.md)
 - [Fase 4: el primo como vacío entre sus adyacentes $p-1$ y $p+1$](docs/04_fase4_adyacentes_vacio.md)
 - [Fase 5: el techo de información de los muros $p-1$ y $p+1$](docs/05_fase5_techo_informacion.md)
+- [Fase 6: serie de distancias entre primos ($g_n = p_{n+1} - p_n$) hasta $10^9$](docs/06_fase6_gaps_primos.md)
 
 ---
 
@@ -168,6 +187,10 @@ gcc -O3 src/c/neighbors.c -lm -o neighbors && ./neighbors 10000000 data
 # 5. Fase 5: techo de información de los muros (N = 10^7)
 gcc -O3 src/c/wall_ceiling.c -lm -o wall_ceiling && ./wall_ceiling 10000000 data
 npx tsx src/ts/wall_ceiling.ts
+
+# 6. Fase 6: serie de distancias hasta 10^9 + tests
+gcc -O3 src/c/prime_gaps.c -lm -o prime_gaps && ./prime_gaps 1000000000 data
+zig run src/zig/verify_gaps.zig
 ```
 
 Los scripts históricos de Python de las Fases 1 y 2 están disponibles en [src/python/](src/python/).

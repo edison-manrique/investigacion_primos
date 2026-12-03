@@ -1,0 +1,7 @@
+metric,value
+H_gap_bits,4.570649
+H_gap_cond_prev_bits,4.255101
+MI_gap_lag1_bits,0.315548
+MI_mod6_bits,0.008709
+MI_mod30_bits,0.144909
+MI_mod210_bits,2.149124
