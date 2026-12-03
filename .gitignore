@@ -22,6 +22,19 @@ data/basis20*.csv
 data/basis32*.csv
 data/hankel_*.csv
 
+# Matrices pesadas de la Fase 4 (regenerables con src/c/neighbors.c)
+data/neighbor_band.csv
+data/neighbor_sindy.csv
+data/neighbor_svd.csv
+data/neighbor_gap_sindy.csv
+data/neighbor_omega_hankel.csv
+data/neighbor_omega_koopman.csv
+
+# Bandas pesadas de la Fase 5 (regenerables con src/c/wall_ceiling.c)
+data/wall_ceiling_band_a.csv
+data/wall_ceiling_band_b.csv
+data/wall_ceiling_band_c.csv
+
 # Sistema
 .DS_Store
 Thumbs.db

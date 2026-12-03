@@ -20,18 +20,33 @@ jobs:
           gcc -O3 -Wall -Wextra -Werror src/c/zeros_rs.c -lm -o build/zeros_rs
           gcc -O3 -Wall -Wextra -Werror src/c/eval_explicit.c -lm -o build/eval_explicit
           gcc -O3 -Wall -Wextra -Werror src/c/build_ml_inputs.c -lm -o build/build_ml_inputs
+          gcc -O3 -Wall -Wextra -Werror src/c/neighbors.c -lm -o build/neighbors
+          gcc -O3 -Wall -Wextra -Werror src/c/wall_ceiling.c -lm -o build/wall_ceiling
           gcc -O3 -Wall -Wextra -Werror tests/test_regression.c -lm -o build/test_regression
+          gcc -O3 -Wall -Wextra -Werror tests/test_neighbors.c -lm -o build/test_neighbors
+          gcc -O3 -Wall -Wextra -Werror tests/test_ceiling.c -lm -o build/test_ceiling
 
       - name: Run mathematical regression tests
         run: |
           ./build/test_regression
+          ./build/test_neighbors
+          ./build/test_ceiling
 
       - name: Run full evaluation pipeline
         run: |
           ./build/eval_explicit
           ./build/build_ml_inputs
+          mkdir -p build/tmp
+          ./build/neighbors 200000 build/tmp
+          ./build/wall_ceiling 200000 build/tmp
           test -s data/residuals_10142.csv
           test -s data/truncation_law.csv
+          test -s build/tmp/neighbor_smallprime.csv
+          test -s build/tmp/neighbor_band.csv
+          test -s build/tmp/wall_ceiling_global.csv
+          test -s build/tmp/wall_ceiling_qgain.csv
+          test -s data/wall_ceiling_global.csv
+          test -s data/wall_ceiling_qgain.csv
 
       - name: Verify relative links in Markdown docs
         run: |
